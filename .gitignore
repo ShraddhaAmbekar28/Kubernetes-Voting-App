@@ -1,0 +1,16 @@
+# Kubernetes credentials
+manifests/mongo-secret.yaml
+
+# Local backup files
+backup/
+
+# Environment variables and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Local OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
