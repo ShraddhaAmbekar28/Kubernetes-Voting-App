@@ -1,7 +1,6 @@
 
 name: Kubernetes Voting App CI
 
-# Run the workflow when code is pushed or a pull request is created
 on:
   push:
     branches:
@@ -10,7 +9,6 @@ on:
     branches:
       - main
 
-# Give the workflow read-only access to repository contents
 permissions:
   contents: read
 
@@ -32,3 +30,28 @@ jobs:
       - name: Validate Kubernetes YAML files
         run: |
           kubeconform -strict -summary manifests/
+
+  security-scan:
+    name: Trivy Container Image Security Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run Trivy scan on API image
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: cloudacademydevops/api:v3
+          scan-type: image
+          scanners: vuln
+          format: table
+          severity: CRITICAL,HIGH,MEDIUM,LOW
+          exit-code: '0'
+
+      - name: Run Trivy scan on Frontend image
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: cloudacademydevops/frontend:v11
+          scan-type: image
+          scanners: vuln
+          format: table
+          severity: CRITICAL,HIGH,MEDIUM,LOW
+          exit-code: '0'
