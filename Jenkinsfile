@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -40,11 +41,66 @@ pipeline {
                 '''
             }
         }
+
+        stage('Verify Trivy') {
+            steps {
+                sh '''
+                    set -e
+                    command -v trivy
+                    trivy --version
+                '''
+            }
+        }
+
+        stage('Trivy API Image Scan') {
+            steps {
+                sh '''
+                    set -e
+
+                    mkdir -p reports
+
+                    trivy image \
+                      --timeout 20m \
+                      --image-src remote \
+                      --scanners vuln \
+                      --severity HIGH,CRITICAL \
+                      --exit-code 0 \
+                      --format json \
+                      --output reports/api-scan.json \
+                      cloudacademydevops/api:v3
+                '''
+            }
+        }
+
+        stage('Trivy Frontend Image Scan') {
+            steps {
+                sh '''
+                    set -e
+
+                    mkdir -p reports
+
+                    trivy image \
+                      --timeout 20m \
+                      --image-src remote \
+                      --scanners vuln \
+                      --severity HIGH,CRITICAL \
+                      --exit-code 0 \
+                      --format json \
+                      --output reports/frontend-scan.json \
+                      cloudacademydevops/frontend:v11
+                '''
+            }
+        }
     }
 
     post {
+        always {
+            archiveArtifacts artifacts: 'reports/*.json',
+                             allowEmptyArchive: true
+        }
+
         success {
-            echo 'Kubernetes manifest validation completed successfully!'
+            echo 'Kubernetes validation and Trivy security scans completed successfully!'
         }
 
         failure {
