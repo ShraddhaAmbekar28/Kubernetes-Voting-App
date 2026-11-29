@@ -14,3 +14,12 @@ backup/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Local security scan reports
+api-scan.json
+frontend-scan.json
+reports/
+
+# Kubernetes manifest backups
+*.backup
+*.bak
