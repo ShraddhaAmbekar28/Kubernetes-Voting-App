@@ -324,3 +324,19 @@ This repository documents an independent hands-on DevOps implementation and adap
 - Project type: Hands-on DevOps / Kubernetes portfolio project.
 - Deployment environment: Local Minikube cluster.
 - Cloud deployment: AWS EKS deployment is not included in this implementation.
+
+## CI/CD Automation
+
+### GitHub Actions
+
+- Configured GitHub Actions to validate Kubernetes manifests using Kubeconform.
+- Workflow triggers on pushes and pull requests to the main branch.
+- Successfully validated all 7 Kubernetes resources.
+
+### Jenkins
+
+- Configured a Jenkins Pipeline job connected to the GitHub repository.
+- Pipeline installs Kubeconform and validates Kubernetes manifests.
+- Successfully executed the pipeline manually.
+- Configured Poll SCM to check the repository for changes every approximately 5 minutes.
+- Automatic SCM polling verification is pending.
