@@ -365,14 +365,15 @@ If a pod is not Ready, inspect its details and events using `kubectl describe` a
 ### Jenkins
 
 - Configured a Jenkins Pipeline job connected to the GitHub repository.
-- Implemented a declarative Jenkins pipeline to install Kubeconform and validate Kubernetes manifests.
-- Integrated Trivy container image vulnerability scanning.
+- Implemented a declarative Jenkins pipeline for repository checkout and Kubernetes manifest validation using Kubeconform.
+- Integrated Trivy to scan the upstream API and frontend container images for vulnerabilities.
 - Generated JSON vulnerability reports for both application images.
-- Developed a Python script to generate a human-readable vulnerability summary.
-- Configured Jenkins to archive JSON reports as build artifacts.
-- Configured Poll SCM to check the GitHub repository approximately every five minutes.
+- Developed a Python script (`scripts/trivy-summary.py`) to generate a human-readable summary of CRITICAL and HIGH vulnerabilities.
+- Configured Jenkins to archive JSON scan reports as build artifacts.
+- Configured Poll SCM (`H/5 * * * *`) to check the GitHub repository approximately every five minutes.
 - Verified automatic pipeline triggering when Jenkins detects a new commit on the `main` branch.
-- Successfully validated all 7 Kubernetes resources through the Jenkins pipeline, with 7 valid resources, 0 invalid resources, and 0 errors.
+- Successfully validated all 7 Kubernetes resources, with 7 valid resources, 0 invalid resources, and 0 errors.
+- Configured Trivy in report-only mode; vulnerability findings do not currently fail the pipeline.
 
 ## Key Learning Outcomes
 
