@@ -1,3 +1,4 @@
+
 # Kubernetes-Based Multi-Tier Voting Application
 
 A hands-on DevOps project demonstrating the deployment and management of a multi-tier voting application on a local Kubernetes cluster using Minikube.
@@ -73,11 +74,14 @@ The application runs as separate Kubernetes workloads, while MongoDB uses a Stat
 - Troubleshot pod readiness, service connectivity, and database issues.
 - Verified voting data directly in MongoDB.
 
-
 ## Repository Structure
 
 ```text
 Kubernetes-Voting-App/
+|
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 |
 ├── manifests/
 │   ├── api-deployment.yaml
@@ -89,8 +93,15 @@ Kubernetes-Voting-App/
 │   └── mongo-statefulset.yaml
 |
 ├── .gitignore
+├── Jenkinsfile
 └── README.md
 ```
+
+### CI/CD Files
+
+- `.github/workflows/ci.yml` – GitHub Actions workflow for Kubernetes manifest validation.
+- `Jenkinsfile` – Jenkins declarative pipeline for Kubernetes manifest validation.
+
 ### Kubernetes Resources
 
 | Manifest | Description |
@@ -102,7 +113,6 @@ Kubernetes-Voting-App/
 | mongo-statefulset.yaml | Deploys MongoDB members |
 | mongo-service.yaml | Provides MongoDB headless service |
 | mongo-secret.example.yaml | Example database credentials |
-
 
 ## Prerequisites
 
@@ -124,11 +134,8 @@ Start the local Kubernetes cluster using Docker:
 minikube start --driver=docker --memory=2048 --cpus=2
 minikube status
 kubectl get nodes
-kubectl create namespace cloudchamp
-
-
+kubectl create namespace cloudchamp --dry-run=client -o yaml | kubectl apply -f -
 ```
-
 
 ### 2. Configure MongoDB Credentials
 
@@ -222,7 +229,7 @@ Wait until the API pod and both frontend replicas are Ready.
 
 ### 6. Access the Application Locally
 
-Use Kubernetes port forwarding to expose the Services on the Ubuntu VM:
+Use Kubernetes port forwarding to expose the Services on the Ubuntu VM.
 
 Start API port forwarding in one terminal:
 
@@ -285,7 +292,7 @@ Inspect the language records stored in MongoDB:
 kubectl exec mongo-0 -n cloudchamp -- mongo --quiet langdb --eval 'db.languages.find().pretty()'
 ```
 
-If a pod is not Ready, inspect its details and events using kubectl describe and check its logs.
+If a pod is not Ready, inspect its details and events using `kubectl describe` and check its logs.
 
 ## Key Learning Outcomes
 
@@ -299,9 +306,11 @@ If a pod is not Ready, inspect its details and events using kubectl describe and
 
 ## Future Enhancements
 
-The following are potential improvements and are not part of the current implementation:
+The following are planned improvements and are not part of the current implementation:
 
-- Implement a CI/CD pipeline using Jenkins or GitHub Actions.
+- Extend the existing CI pipelines with Docker image building and publishing.
+- Integrate Trivy for container image vulnerability scanning.
+- Implement automated deployment to the local Kubernetes cluster through Jenkins.
 - Manage infrastructure using Terraform.
 - Add monitoring and dashboards using Prometheus and Grafana.
 - Introduce centralized application logging.
@@ -336,7 +345,8 @@ This repository documents an independent hands-on DevOps implementation and adap
 ### Jenkins
 
 - Configured a Jenkins Pipeline job connected to the GitHub repository.
-- Pipeline installs Kubeconform and validates Kubernetes manifests.
-- Successfully executed the pipeline manually.
-- Configured Poll SCM to check the repository for changes every approximately 5 minutes.
-- Automatic SCM polling verification is pending.
+- Implemented a declarative Jenkins pipeline to install Kubeconform and validate Kubernetes manifests.
+- Configured Poll SCM to check the GitHub repository approximately every 5 minutes.
+- Verified automatic pipeline triggering when Jenkins detects a new commit on the `main` branch.
+- Successfully validated all 7 Kubernetes resources through the automatically triggered Jenkins pipeline.
+- Achieved a successful Jenkins build with 7 valid resources, 0 invalid resources, and 0 errors.
