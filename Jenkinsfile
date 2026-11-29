@@ -56,7 +56,6 @@ pipeline {
             steps {
                 sh '''
                     set -e
-
                     mkdir -p reports
 
                     trivy image \
@@ -76,7 +75,6 @@ pipeline {
             steps {
                 sh '''
                     set -e
-
                     mkdir -p reports
 
                     trivy image \
@@ -88,6 +86,16 @@ pipeline {
                       --format json \
                       --output reports/frontend-scan.json \
                       cloudacademydevops/frontend:v11
+                '''
+            }
+        }
+
+        stage('Trivy Vulnerability Summary') {
+            steps {
+                sh '''
+                    python3 scripts/trivy-summary.py \
+                      reports/api-scan.json \
+                      reports/frontend-scan.json
                 '''
             }
         }
