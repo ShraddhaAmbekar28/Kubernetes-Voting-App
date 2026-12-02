@@ -27,7 +27,7 @@ spec:
         imagePullPolicy: Always
         env:
           - name: REACT_APP_APIHOSTPORT
-            value: "127.0.0.1:18080"
+            value: "127.0.0.1:18082"
         ports:
         - containerPort: 8080
         livenessProbe:
