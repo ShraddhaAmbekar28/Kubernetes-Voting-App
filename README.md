@@ -292,7 +292,7 @@ Use Kubernetes port forwarding to expose the Services on the Ubuntu VM.
 Start API port forwarding in one terminal:
 
 ```bash
-kubectl port-forward --address 0.0.0.0 svc/api 8080:80 -n cloudchamp
+kubectl port-forward --address 0.0.0.0 svc/api 8082:80 -n cloudchamp
 ```
 
 Start frontend port forwarding in a second terminal:
@@ -303,7 +303,7 @@ kubectl port-forward --address 0.0.0.0 svc/frontend 8081:80 -n cloudchamp
 
 For the VirtualBox NAT setup, configure host-to-guest port forwarding:
 
-- Host port 18080 to guest port 8080 (API).
+- Host port 18082 to guest port 8082 (API).
 - Host port 18081 to guest port 8081 (Frontend).
 
 Open the frontend in the Windows browser:
@@ -315,7 +315,7 @@ http://127.0.0.1:18081
 Verify API health:
 
 ```text
-http://127.0.0.1:18080/ok
+http://127.0.0.1:18082/ok
 ```
 
 These are local development addresses, not public URLs. Other environments may require different networking and frontend API configuration.
